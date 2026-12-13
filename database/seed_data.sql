@@ -1,0 +1,155 @@
+-- Демонстрационные данные АРМ диспетчера. Пароли: 12345 (sha256).
+INSERT INTO users (id, login, password_hash, full_name, role, is_active) VALUES
+(1, 'dispatcher', '5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5', 'Козловский Егор Юрьевич', 'dispatcher', 1),
+(2, 'head', '5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5', 'Якимук Андрей Викторович', 'head', 1);
+
+INSERT INTO customers (id, name, contact_person, phone, email, contract_number, is_active) VALUES
+(1, 'ОАО «Брестский мясокомбинат»', 'Петрович Ирина', '+375162210145', 'office@bmk.by', 'Д-2026/014', 1),
+(2, 'ООО «ЗападТрансЛогистик»', 'Кулешов Дмитрий', '+375162345678', 'info@ztl.by', 'Д-2026/021', 1),
+(3, 'СООО «БелПромСнаб»', 'Гончарук Сергей', '+375172445566', 'sales@bps.by', 'Д-2026/027', 1),
+(4, 'ОАО «Кобринский маслозавод»', 'Мартынюк Ольга', '+375164229911', 'zakaz@kms.by', 'Д-2026/032', 1),
+(5, 'ООО «ПинскДрев Тур»', 'Савчук Артём', '+375165334477', 'tour@pdrev.by', 'Д-2026/038', 1),
+(6, 'УП «Брестоблавтотранс»', 'Лукашевич Наталья', '+375162556633', 'dispatch@boat.by', 'Д-2026/041', 1),
+(7, 'ООО «Неман-Агро»', 'Борисевич Виктор', '+375159882200', 'agro@neman.by', 'Д-2026/047', 1),
+(8, 'ЧТУП «Вежа-Логистик»', 'Тарасевич Павел', '+375163771155', 'log@vezha.by', 'Д-2026/052', 1);
+
+INSERT INTO routes (id, code, name, start_point, end_point, distance_km, standard_duration_min, route_type, max_weight_t, notes) VALUES
+(1, 'М-001', 'Брест - Минск', 'Брест', 'Минск', 345.0, 240, 'regular', NULL, 'Магистральный маршрут по трассе М1'),
+(2, 'М-002', 'Брест - Гомель', 'Брест', 'Гомель', 512.0, 330, 'charter', 22.0, 'Длительный чартерный маршрут'),
+(3, 'М-003', 'Брест - Пинск', 'Брест', 'Пинск', 186.0, 180, 'regular', NULL, 'Областное сообщение'),
+(4, 'М-004', 'Брест - Барановичи', 'Брест', 'Барановичи', 219.0, 270, 'detour', NULL, 'Объезд через Ивацевичи'),
+(5, 'М-005', 'Брест - Витебск', 'Брест', 'Витебск', 638.0, 200, 'charter', NULL, 'Сезонный чартер'),
+(6, 'М-006', 'Кобрин - Брест', 'Кобрин', 'Брест', 52.0, 150, 'detour', 5.0, 'Объезд населённых пунктов'),
+(7, 'М-007', 'Пинск - Столин', 'Пинск', 'Столин', 88.0, 210, 'charter', 10.0, 'Местный чартерный маршрут'),
+(8, 'М-008', 'Брест - Могилёв', 'Брест', 'Могилёв', 571.0, 360, 'oversized', 30.0, 'Негабаритный груз по согласованию'),
+(9, 'М-009', 'Брест - Лида', 'Брест', 'Лида', 331.0, 300, 'oversized', 20.0, 'Перевозка крупногабаритной техники'),
+(10, 'М-010', 'Барановичи - Минск', 'Барановичи', 'Минск', 139.0, 120, 'charter', 18.0, 'Корпоративные перевозки');
+
+INSERT INTO route_points (route_id, seq_no, point_name, arrival_offset_min, point_type) VALUES
+(1, 1, 'Брест, автовокзал', 0, 'start'),
+(1, 2, 'Барановичи', 120, 'intermediate'),
+(1, 3, 'Минск, автовокзал', 240, 'finish'),
+(2, 1, 'Брест, товарная станция', 0, 'start'),
+(2, 2, 'Пинск', 90, 'intermediate'),
+(2, 3, 'Гомель, склад заказчика', 330, 'finish'),
+(3, 1, 'Брест, автовокзал', 0, 'start'),
+(3, 2, 'Кобрин', 60, 'intermediate'),
+(3, 3, 'Пинск, автовокзал', 180, 'finish'),
+(4, 1, 'Брест, депо', 0, 'start'),
+(4, 2, 'Ивацевичи', 150, 'intermediate'),
+(4, 3, 'Барановичи, завод', 270, 'finish'),
+(5, 1, 'Брест, автовокзал', 0, 'start'),
+(5, 2, 'Минск, автовокзал', 140, 'intermediate'),
+(5, 3, 'Витебск, автовокзал', 200, 'finish'),
+(6, 1, 'Кобрин, фермерское хозяйство', 0, 'start'),
+(6, 2, 'Жабинка', 70, 'intermediate'),
+(6, 3, 'Брест, мясокомбинат', 150, 'finish'),
+(7, 1, 'Пинск, элеватор', 0, 'start'),
+(7, 2, 'Давид-Городок', 90, 'intermediate'),
+(7, 3, 'Столин, склад', 210, 'finish'),
+(8, 1, 'Брест, грузовой терминал', 0, 'start'),
+(8, 2, 'Слуцк', 180, 'intermediate'),
+(8, 3, 'Могилёв, промзона', 360, 'finish'),
+(9, 1, 'Брест, база техники', 0, 'start'),
+(9, 2, 'Берёза', 120, 'intermediate'),
+(9, 3, 'Лида, завод', 300, 'finish'),
+(10, 1, 'Барановичи, автовокзал', 0, 'start'),
+(10, 2, 'Столбцы', 75, 'intermediate'),
+(10, 3, 'Минск, автовокзал', 120, 'finish');
+
+INSERT INTO vehicles (id, plate_number, model, vehicle_type, capacity, load_capacity_t, body_type, status, next_service_date) VALUES
+(1, 'АК 1234-1', 'МАЗ-231', 'bus', 45, 3.5, 'Автобус междугородний', 'available', date('now', '+40 days')),
+(2, 'АК 5678-1', 'Iveco Crossway', 'bus', 49, 4.0, 'Автобус междугородний', 'available', date('now', '+18 days')),
+(3, 'ВМ 2468-1', 'Setra S 515', 'bus', 50, 4.5, 'Автобус туристический', 'available', date('now', '+62 days')),
+(4, 'АК 9988-1', 'Volvo FH', 'truck', 2, 22.0, 'Тентованный полуприцеп', 'available', date('now', '+25 days')),
+(5, 'ВМ 7711-1', 'MAN TGX', 'truck', 2, 25.0, 'Бортовой с тентом', 'available', date('now', '+33 days')),
+(6, 'АК 3355-1', 'Mercedes-Benz Sprinter', 'van', 18, 2.5, 'Цельнометаллический фургон', 'available', date('now', '+12 days')),
+(7, 'ВМ 4422-1', 'ГАЗель Next', 'van', 8, 1.5, 'Изотермический фургон', 'available', date('now', '+9 days')),
+(8, 'АК 8899-1', 'МАЗ-5440', 'truck', 2, 20.0, 'Бортовой', 'maintenance', date('now', '+2 days'));
+
+INSERT INTO drivers (id, full_name, phone, license_category, experience_years, max_hours_week, status) VALUES
+(1, 'Ковалёв Сергей Петрович', '+375291112233', 'D', 12, 40, 'available'),
+(2, 'Мельник Андрей Викторович', '+375292223344', 'D', 8, 40, 'available'),
+(3, 'Савицкий Дмитрий Олегович', '+375293334455', 'D', 15, 40, 'available'),
+(4, 'Гриневич Павел Сергеевич', '+375294445566', 'CE', 10, 40, 'available'),
+(5, 'Литвин Александр Иванович', '+375295556677', 'CE', 6, 40, 'available'),
+(6, 'Романюк Виктор Николаевич', '+375296667788', 'D', 9, 36, 'available'),
+(7, 'Кулик Денис Анатольевич', '+375297778899', 'D', 4, 40, 'available'),
+(8, 'Ярошевич Игорь Леонидович', '+375298889900', 'CE', 18, 40, 'vacation');
+
+INSERT INTO refusal_reasons (id, name, is_active) VALUES
+(1, 'Нет свободного транспорта', 1),
+(2, 'Нет свободного водителя', 1),
+(3, 'Недостаточная грузоподъёмность', 1),
+(4, 'Превышены ограничения маршрута', 1),
+(5, 'Заявка вне рабочего времени', 1),
+(6, 'Некорректные данные заявки', 1);
+
+INSERT INTO requests (id, request_number, customer_id, route_id, requested_date, requested_time, passengers_count, cargo_weight_t, cargo_description, priority, status, dispatcher_id, created_at, comment) VALUES
+(1, 'ЗР-' || strftime('%Y','now') || '-0001', 1, 1, date('now','-24 days'), '08:00', 42, 0, 'Группа работников комбината', 'normal', 'completed', 1, datetime('now','-24 days'), 'Плановая перевозка смены'),
+(2, 'ЗР-' || strftime('%Y','now') || '-0002', 2, 2, date('now','-22 days'), '07:00', 0, 12.5, 'Сборные грузы в упаковке', 'urgent', 'completed', 1, datetime('now','-22 days'), 'Чартер по заявке логиста'),
+(3, 'ЗР-' || strftime('%Y','now') || '-0003', 3, 6, date('now','-20 days'), '09:00', 8, 0, 'Специалисты сервисной службы', 'normal', 'completed', 1, datetime('now','-20 days'), 'Объездной маршрут'),
+(4, 'ЗР-' || strftime('%Y','now') || '-0004', 4, 9, date('now','-17 days'), '06:30', 0, 18.0, 'Крупногабаритная техника', 'urgent', 'completed', 1, datetime('now','-17 days'), 'Требуется сопровождение'),
+(5, 'ЗР-' || strftime('%Y','now') || '-0005', 5, 3, date('now','-14 days'), '08:30', 30, 0, 'Туристическая группа', 'normal', 'completed', 1, datetime('now','-14 days'), 'Поездка на один день'),
+(6, 'ЗР-' || strftime('%Y','now') || '-0006', 6, 7, date('now','-11 days'), '10:00', 0, 1.2, 'Печатная продукция', 'normal', 'completed', 1, datetime('now','-11 days'), 'Доставка в Столин'),
+(7, 'ЗР-' || strftime('%Y','now') || '-0007', 7, 5, date('now','-8 days'), '07:00', 22, 0, 'Работники агрокомплекса', 'normal', 'completed', 1, datetime('now','-8 days'), 'Сезонная перевозка'),
+(8, 'ЗР-' || strftime('%Y','now') || '-0008', 7, 4, date('now','-19 days'), '08:00', 0, 9.5, 'Запчасти для техники', 'normal', 'rejected', 1, datetime('now','-19 days'), 'Заявка отклонена диспетчером'),
+(9, 'ЗР-' || strftime('%Y','now') || '-0009', 8, 5, date('now','-16 days'), '09:00', 50, 0, 'Корпоративная поездка', 'urgent', 'rejected', 1, datetime('now','-16 days'), 'Нет транспорта нужной вместимости'),
+(10, 'ЗР-' || strftime('%Y','now') || '-0010', 2, 8, date('now','-13 days'), '07:30', 0, 28.0, 'Металлоконструкции', 'urgent', 'rejected', 1, datetime('now','-13 days'), 'Ограничения негабаритного маршрута'),
+(11, 'ЗР-' || strftime('%Y','now') || '-0011', 3, 2, date('now','-10 days'), '06:00', 35, 0, 'Смена рабочих', 'normal', 'rejected', 1, datetime('now','-10 days'), 'Нет свободного водителя'),
+(12, 'ЗР-' || strftime('%Y','now') || '-0012', 4, 6, date('now','-7 days'), '11:00', 0, 7.5, 'Молочная продукция', 'normal', 'rejected', 1, datetime('now','-7 days'), 'Недостаточная грузоподъёмность'),
+(13, 'ЗР-' || strftime('%Y','now') || '-0013', 5, 9, date('now','-4 days'), '22:00', 0, 19.0, 'Оборудование для завода', 'urgent', 'rejected', 1, datetime('now','-4 days'), 'Заявка вне рабочего времени'),
+(14, 'ЗР-' || strftime('%Y','now') || '-0014', 7, 1, date('now','+1 day'), '08:00', 40, 0, 'Работники на объект', 'normal', 'assigned', 1, datetime('now','-1 day'), 'Согласовано, транспорт назначен'),
+(15, 'ЗР-' || strftime('%Y','now') || '-0015', 8, 4, date('now','+2 days'), '09:00', 35, 0, 'Экскурсионная группа', 'normal', 'assigned', 1, datetime('now','-1 day'), 'Согласовано'),
+(16, 'ЗР-' || strftime('%Y','now') || '-0016', 2, 6, date('now','+3 days'), '07:30', 12, 0, 'Сервисная бригада', 'normal', 'assigned', 1, datetime('now','-1 day'), 'Согласовано'),
+(17, 'ЗР-' || strftime('%Y','now') || '-0017', 3, 9, date('now','+5 days'), '10:00', 0, 16.0, 'Станки в упаковке', 'urgent', 'assigned', 1, datetime('now','-1 day'), 'Согласовано, негабарит'),
+(18, 'ЗР-' || strftime('%Y','now') || '-0018', 4, 2, date('now','+6 days'), '06:30', 0, 20.0, 'Сырьё для производства', 'normal', 'assigned', 1, datetime('now','-1 day'), 'Согласовано'),
+(19, 'ЗР-' || strftime('%Y','now') || '-0019', 1, 3, date('now'), '08:00', 10, 0, 'Делегация предприятия', 'urgent', 'assigned', 1, datetime('now','-2 days'), 'Рейс уже выполняется'),
+(20, 'ЗР-' || strftime('%Y','now') || '-0020', 5, 7, date('now','+2 days'), '12:00', 5, 0, 'Представители заказчика', 'normal', 'cancelled', 1, datetime('now','-3 days'), 'Заказчик отменил поездку'),
+(21, 'ЗР-' || strftime('%Y','now') || '-0021', 6, 5, date('now','+1 day'), '07:00', 25, 0, 'Работники филиала', 'normal', 'under_review', 1, datetime('now','-1 day'), 'Проверяется загрузка транспорта'),
+(22, 'ЗР-' || strftime('%Y','now') || '-0022', 7, 8, date('now','+2 days'), '06:00', 0, 8.0, 'Кормовые добавки', 'normal', 'under_review', 1, datetime('now','-1 day'), 'Ожидает подтверждения маршрута'),
+(23, 'ЗР-' || strftime('%Y','now') || '-0023', 8, 10, date('now','+3 days'), '09:30', 15, 0, 'Корпоративная группа', 'normal', 'under_review', 1, datetime('now','-1 day'), 'На рассмотрении'),
+(24, 'ЗР-' || strftime('%Y','now') || '-0024', 1, 1, date('now','+4 days'), '10:00', 0, 3.2, 'Продукция в термоупаковке', 'normal', 'under_review', 1, datetime('now','-1 day'), 'Проверяется температурный режим'),
+(25, 'ЗР-' || strftime('%Y','now') || '-0025', 2, 2, date('now','+2 days'), '08:00', 40, 0, 'Сборная группа', 'urgent', 'new', NULL, datetime('now','-1 day'), 'Новая заявка'),
+(26, 'ЗР-' || strftime('%Y','now') || '-0026', 3, 3, date('now','+3 days'), '11:00', 0, 7.5, 'Бытовое оборудование', 'normal', 'new', NULL, datetime('now','-1 day'), 'Новая заявка'),
+(27, 'ЗР-' || strftime('%Y','now') || '-0027', 4, 6, date('now','+4 days'), '09:00', 9, 0, 'Специалисты завода', 'normal', 'new', NULL, datetime('now','-1 day'), 'Новая заявка'),
+(28, 'ЗР-' || strftime('%Y','now') || '-0028', 5, 9, date('now','+6 days'), '07:00', 0, 19.0, 'Крупногабаритный груз', 'urgent', 'new', NULL, datetime('now','-1 day'), 'Новая заявка'),
+(29, 'ЗР-' || strftime('%Y','now') || '-0029', 6, 7, date('now','+10 days'), '12:00', 22, 0, 'Экскурсия школьников', 'normal', 'new', NULL, datetime('now','-1 day'), 'Новая заявка');
+
+INSERT INTO approvals (id, request_id, dispatcher_id, decision, reason_id, reason, decided_at, comment) VALUES
+(1, 1, 1, 'approved', NULL, NULL, datetime('now','-23 days'), 'Транспорт и водитель назначены'),
+(2, 2, 1, 'approved', NULL, NULL, datetime('now','-21 days'), 'Согласовано'),
+(3, 3, 1, 'approved', NULL, NULL, datetime('now','-19 days'), 'Согласовано'),
+(4, 4, 1, 'approved', NULL, NULL, datetime('now','-16 days'), 'Согласовано с сопровождением'),
+(5, 5, 1, 'approved', NULL, NULL, datetime('now','-13 days'), 'Согласовано'),
+(6, 6, 1, 'approved', NULL, NULL, datetime('now','-10 days'), 'Согласовано'),
+(7, 7, 1, 'approved', NULL, NULL, datetime('now','-7 days'), 'Согласовано'),
+(8, 8, 1, 'rejected', 1, 'На указанное время нет свободного транспорта нужной вместимости.', datetime('now','-18 days'), 'Отказ согласован с руководителем'),
+(9, 9, 1, 'rejected', 3, 'Вместимость доступного транспорта меньше числа пассажиров.', datetime('now','-15 days'), 'Отказ'),
+(10, 10, 1, 'rejected', 4, 'Превышена допустимая масса груза для негабаритного маршрута.', datetime('now','-12 days'), 'Отказ'),
+(11, 11, 1, 'rejected', 2, 'Нет свободного водителя с требуемой категорией на указанное время.', datetime('now','-9 days'), 'Отказ'),
+(12, 12, 1, 'rejected', 3, 'Груз превышает грузоподъёмность доступного транспорта.', datetime('now','-6 days'), 'Отказ'),
+(13, 13, 1, 'rejected', 5, 'Заявка подана вне рабочего времени диспетчерской службы.', datetime('now','-3 days'), 'Отказ'),
+(14, 14, 1, 'approved', NULL, NULL, datetime('now','-20 hours'), 'Согласовано и назначено'),
+(15, 15, 1, 'approved', NULL, NULL, datetime('now','-19 hours'), 'Согласовано и назначено'),
+(16, 16, 1, 'approved', NULL, NULL, datetime('now','-18 hours'), 'Согласовано и назначено'),
+(17, 17, 1, 'approved', NULL, NULL, datetime('now','-17 hours'), 'Согласовано и назначено'),
+(18, 18, 1, 'approved', NULL, NULL, datetime('now','-16 hours'), 'Согласовано и назначено'),
+(19, 19, 1, 'approved', NULL, NULL, datetime('now','-2 days'), 'Согласовано и назначено'),
+(20, 20, 1, 'approved', NULL, NULL, datetime('now','-2 days'), 'Согласовано, затем отменено заказчиком');
+
+INSERT INTO trips (id, request_id, vehicle_id, driver_id, planned_departure, planned_arrival, actual_departure, actual_arrival, status, revenue, fuel_cost) VALUES
+(1, 1, 1, 1, datetime('now','-24 days','start of day','+8 hours'), datetime('now','-24 days','start of day','+12 hours'), datetime('now','-24 days','start of day','+8 hours','+6 minutes'), datetime('now','-24 days','start of day','+12 hours','+9 minutes'), 'completed', 620.00, 180.00),
+(2, 2, 4, 4, datetime('now','-22 days','start of day','+7 hours'), datetime('now','-22 days','start of day','+12 hours','+30 minutes'), datetime('now','-22 days','start of day','+7 hours','+4 minutes'), datetime('now','-22 days','start of day','+12 hours','+35 minutes'), 'completed', 980.00, 320.00),
+(3, 3, 6, 3, datetime('now','-20 days','start of day','+9 hours'), datetime('now','-20 days','start of day','+11 hours','+30 minutes'), datetime('now','-20 days','start of day','+9 hours','+3 minutes'), datetime('now','-20 days','start of day','+11 hours','+34 minutes'), 'completed', 450.00, 110.00),
+(4, 4, 5, 5, datetime('now','-17 days','start of day','+6 hours','+30 minutes'), datetime('now','-17 days','start of day','+11 hours','+30 minutes'), datetime('now','-17 days','start of day','+6 hours','+36 minutes'), datetime('now','-17 days','start of day','+11 hours','+41 minutes'), 'completed', 1250.00, 410.00),
+(5, 5, 2, 2, datetime('now','-14 days','start of day','+8 hours','+30 minutes'), datetime('now','-14 days','start of day','+11 hours','+30 minutes'), datetime('now','-14 days','start of day','+8 hours','+33 minutes'), datetime('now','-14 days','start of day','+11 hours','+36 minutes'), 'completed', 730.00, 200.00),
+(6, 6, 7, 7, datetime('now','-11 days','start of day','+10 hours'), datetime('now','-11 days','start of day','+13 hours','+30 minutes'), datetime('now','-11 days','start of day','+10 hours','+5 minutes'), datetime('now','-11 days','start of day','+13 hours','+37 minutes'), 'completed', 860.00, 260.00),
+(7, 7, 3, 6, datetime('now','-8 days','start of day','+7 hours'), datetime('now','-8 days','start of day','+10 hours','+20 minutes'), datetime('now','-8 days','start of day','+7 hours','+4 minutes'), datetime('now','-8 days','start of day','+10 hours','+24 minutes'), 'completed', 690.00, 210.00),
+(8, 14, 1, 1, datetime('now','+1 day','start of day','+8 hours'), datetime('now','+1 day','start of day','+12 hours'), NULL, NULL, 'planned', 780.00, 0),
+(9, 15, 2, 2, datetime('now','+2 days','start of day','+9 hours'), datetime('now','+2 days','start of day','+13 hours','+30 minutes'), NULL, NULL, 'planned', 710.00, 0),
+(10, 16, 6, 3, datetime('now','+3 days','start of day','+7 hours','+30 minutes'), datetime('now','+3 days','start of day','+10 hours'), NULL, NULL, 'planned', 380.00, 0),
+(11, 17, 4, 4, datetime('now','+5 days','start of day','+10 hours'), datetime('now','+5 days','start of day','+15 hours'), NULL, NULL, 'planned', 1420.00, 0),
+(12, 18, 5, 5, datetime('now','+6 days','start of day','+6 hours','+30 minutes'), datetime('now','+6 days','start of day','+12 hours'), NULL, NULL, 'planned', 1180.00, 0),
+(13, 19, 3, 6, datetime('now','-2 hours'), datetime('now','-2 hours','+180 minutes'), datetime('now','-2 hours'), NULL, 'in_progress', 420.00, 0),
+(14, 20, 7, 7, datetime('now','+2 days','start of day','+12 hours'), datetime('now','+2 days','start of day','+15 hours','+30 minutes'), NULL, NULL, 'cancelled', 360.00, 0);
